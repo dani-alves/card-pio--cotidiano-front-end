@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="item.css">
+    <title>Item Salvo</title>
+</head>
+<body>
+    <div class="card">
+        <header>
+            <h1>Item Salvo</h1>
+            <p>Detalhes do item adicionado ao menu.</p>
+        </header>
+
+        <main>
+            <div class="item-info">
+                <!-- Informações da página data.html -->
+                <div class="info-group">
+                    <h2>Data e Refeição</h2>
+                    <p><strong>Data:</strong> <span id="dataSelecionada">24 de Outubro de 2024</span></p>
+                    <p><strong>Refeição:</strong> <span id="refeicaoSelecionada">Almoço</span></p>
+                </div>
+
+                <!-- Informações da página item.html -->
+                <div class="info-group">
+                    <h2>Detalhes do Prato</h2>
+                    <p><strong>Nome do Prato:</strong> <span id="nomePrato"></span></p>
+                    <p><strong>Descrição:</strong> <span id="descricaoPrato"></span></p>
+                    <p><strong>Alérgenos:</strong> <span id="alergenosPrato"></span></p>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <a href="data.html" class="btn btn-cancel">Voltar</a>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Recuperar e exibir os dados quando a página carregar
+        window.addEventListener('DOMContentLoaded', () => {
+            // Recuperar dados do item do localStorage
+            const nomePrato = localStorage.getItem('nomePrato') || '(não informado)';
+            const descricaoPrato = localStorage.getItem('descricaoPrato') || '(não informado)';
+            const alergenosPrato = localStorage.getItem('alergenosPrato') || '(não informado)';
+            
+            // Recuperar data e refeição
+            const dataSelecionada = localStorage.getItem('dataSelecionada') || '24 de Outubro de 2024';
+            const refeicaoSelecionada = localStorage.getItem('refeicaoSelecionada') || 'Almoço';
+
+            // Exibir os dados nos elementos corretos
+            document.getElementById('nomePrato').textContent = nomePrato;
+            document.getElementById('descricaoPrato').textContent = descricaoPrato;
+            document.getElementById('alergenosPrato').textContent = alergenosPrato;
+            document.getElementById('dataSelecionada').textContent = dataSelecionada;
+            document.getElementById('refeicaoSelecionada').textContent = refeicaoSelecionada;
+        });
+    </script>
+</body>
+</html>

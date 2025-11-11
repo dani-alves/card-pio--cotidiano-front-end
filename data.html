@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="data.css">
+    <title>Menu do Dia</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <h1>Menu do dia</h1>
+                <p>Selecione a data e horário da sua refeição.</p>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <form id="dataForm" onsubmit="return false;">
+            <div class="data-form">
+                <label for="data">Data</label>
+                <input id="data" type="date" required>
+            </div>
+
+            <div class="select-form">
+                <label for="refeicao">Refeição</label>
+                <select id="refeicao" required>
+                    <option value="Almoço">Almoço</option>
+                    <option value="Lanche">Lanche</option>
+                    <option value="Café da Manhã">Café da Manhã</option>
+                    <option value="Jantar">Jantar</option>
+                </select>
+            </div>
+
+            <button type="button" class="add-btn" onclick="salvarDataEIrParaItem()">+ Adicionar item</button>
+        </form>
+    </main>
+
+    <script>
+        // Formatar a data para o formato brasileiro
+        function formatarData(data) {
+            const [ano, mes, dia] = data.split('-');
+            const meses = [
+                'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+                'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+            ];
+            return `${dia} de ${meses[parseInt(mes) - 1]} de ${ano}`;
+        }
+
+        function salvarDataEIrParaItem() {
+            const dataInput = document.getElementById('data');
+            const refeicaoSelect = document.getElementById('refeicao');
+            
+            if (!dataInput.value) {
+                alert('Por favor, selecione uma data');
+                return;
+            }
+
+            // Formatar e salvar a data
+            const dataFormatada = formatarData(dataInput.value);
+            localStorage.setItem('dataSelecionada', dataFormatada);
+            // salvar também a versão ISO (YYYY-MM-DD) para uso no backend
+            localStorage.setItem('dataSelecionadaISO', dataInput.value);
+            
+            // Salvar a refeição
+            const refeicaoSelecionada = refeicaoSelect.value;
+            localStorage.setItem('refeicaoSelecionada', refeicaoSelecionada);
+
+            // Ir para a página de item
+            window.location.href = 'item.html';
+        }
+
+        // Carregar data atual no campo de data
+        window.addEventListener('DOMContentLoaded', () => {
+            const hoje = new Date();
+            const dataFormatada = hoje.toISOString().split('T')[0];
+            document.getElementById('data').value = dataFormatada;
+        });
+    </script>
+</body>
+</html>

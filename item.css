@@ -1,0 +1,143 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+    background-color: #0d1a11;
+    min-height: 100vh;
+    margin: 0;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    padding: 48px 24px;
+    font-family: Arial, sans-serif;
+}
+
+
+.card {
+    width: 720px;
+    max-width: 100%;
+    border-radius: 15px;
+    padding: 36px 40px;
+    border: 1px solid #7b837f; 
+   background-color: #0f1f12;
+}
+
+.card header h1 {
+    font-size: 28px;
+    margin: 0 0 12px 0;
+}
+
+.card header p {
+    color: #ffffff;
+    margin-bottom: 22px;
+}
+
+.form-column label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #ffffff;
+}
+
+.form-column input,
+.form-column textarea {
+    width: 100%;
+    background: rgba(0,0,0,0.18);
+    border: 1px solid rgba(255,255,255,0.03);
+    color: #dddddd;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.form-column textarea { min-height: 120px; resize: vertical; }
+
+.button-group {
+    display: flex;
+    justify-content: flex-end; /* alinha à direita */
+    gap: 12px; /* espaço entre os botões */
+    margin-top: 32px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    min-width: 120px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none; /* Remove sublinhado de links */
+    text-align: center;
+}
+
+.btn-cancel {
+    background: #262b27;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.btn-cancel:hover {
+    background-color: #2d3330;
+    border-color: rgba(255,255,255,0.2);
+}
+
+.btn-save {
+    background: #17a642; 
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.btn-save:hover {
+    background: #1cbd4d;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn-save:active {
+    transform: translateY(0);
+}
+
+h1 {
+    margin-bottom: 30px; 
+}
+
+/* Estilos para a página de item salvo */
+.item-info {
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+}
+
+.info-group {
+    margin-bottom: 32px;
+}
+
+.info-group:last-child {
+    margin-bottom: 0;
+}
+
+.info-group h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: #17a642;
+}
+
+.info-group p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.info-group strong {
+    color: rgba(255,255,255,0.9);
+    margin-right: 8px;
+}
+
+

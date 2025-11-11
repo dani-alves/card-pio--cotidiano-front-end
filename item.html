@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="item.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="card">
+        <header>
+            <h1>Adicionar Novo Item</h1>
+            <p>Preencha os detalhes abaixo para adicionarem novo prato ao menu.</p>
+        </header>
+
+        <main>
+            <form id="itemForm" onsubmit="salvarItem(event)">
+                <div class="form-column">
+                    <label for="nomePrato">Nome do Prato</label>
+                    <input type="text" id="nomePrato" name="nomePrato" placeholder="Digite o nome do prato" required>
+
+                    <label for="descricaoPrato">Descrição</label>
+                    <textarea id="descricaoPrato" name="descricaoPrato" placeholder="Descreva o prato, seus ingredientes ou método de preparo." required></textarea>
+
+                    <label for="alergenosPrato">Alérgenos</label>
+                    <input type="text" id="alergenosPrato" name="alergenosPrato" placeholder="Ex: glúten, lactose, nozes">
+                </div>
+                <div class="button-group">
+                    <button type="button" onclick="window.location.href='data.html'" class="btn btn-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-save">Salvar Item</button>
+                </div>
+            </form>
+        </main>
+
+        <script>
+            const API = 'http://localhost:3000';
+
+            async function request(path, options = {}) {
+                const res = await fetch(API + path, options);
+                const text = await res.text();
+                const data = text ? JSON.parse(text) : null;
+                if (!res.ok) throw { status: res.status, body: data };
+                return data;
+            }
+
+            async function criarMenuItem(payload) {
+                return await request('/menuItem', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            }
+
+            // Chama rota atômica do servidor que cria/atualiza cardápio e adiciona o item
+            async function adicionarItemAoCardapioAPI({ dataISO, periodoEnum, itemObj }) {
+                return await request('/cardapio/add-item', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: dataISO, periodo: periodoEnum, item: itemObj })
+                });
+            }
+
+            async function salvarItem(event) {
+                event.preventDefault();
+
+                const nomePrato = document.getElementById('nomePrato').value.trim();
+                const descricaoPrato = document.getElementById('descricaoPrato').value.trim();
+                const alergenosPrato = document.getElementById('alergenosPrato').value
+                    .split(',').map(s => s.trim()).filter(Boolean);
+
+                try {
+                    // 1) SALVAR NO LOCALSTORAGE (para exibir em item-salvo.html)
+                    localStorage.setItem('nomePrato', nomePrato);
+                    localStorage.setItem('descricaoPrato', descricaoPrato);
+                    localStorage.setItem('alergenosPrato', alergenosPrato.join(', '));
+
+                    // 2) criar o menu item no backend
+                    const novoItem = await criarMenuItem({
+                        nome: nomePrato,
+                        descricao: descricaoPrato,
+                        alergenos: alergenosPrato
+                    });
+
+                    // 3) obter data e periodo do localStorage
+                    const dataISO = localStorage.getItem('dataSelecionadaISO') || new Date().toISOString().split('T')[0];
+                    const periodoLegivel = localStorage.getItem('refeicaoSelecionada') || 'Almoço';
+                    const periodoEnum = {
+                        'Almoço': 'ALMOCO',
+                        'Lanche': 'LANCHE',
+                        'Café da Manhã': 'CAFE_MANHA',
+                        'Jantar': 'JANTAR'
+                    }[periodoLegivel] || periodoLegivel.toUpperCase();
+
+                    // 4) adicionar ao cardápio do dia via API atômica
+                    await adicionarItemAoCardapioAPI({
+                        dataISO,
+                        periodoEnum,
+                        itemObj: { id: novoItem.id, nome: novoItem.nome, descricao: novoItem.descricao, alergenos: novoItem.alergenos }
+                    });
+
+                    // 5) redirecionar para confirmação
+                    window.location.href = 'item-salvo.html';
+                } catch (err) {
+                    console.error('Erro ao salvar item via API:', err);
+                    alert('Erro ao salvar item. Veja console para detalhes.');
+                }
+            }
+        </script>
+    </div>
+</body>
+
+<script>
+    
+</script>
+</html>

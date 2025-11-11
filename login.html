@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="login.css" />
+  <title>Entrar</title>
+</head>
+<body>
+  <header>
+    <h1>Entrar na sua conta</h1>
+  </header>
+
+  <main>
+    <form class="login-form" onsubmit="handleLogin(event)">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="seu@email.com" required>
+
+      <label for="password">Senha</label>
+      <input id="password" name="password" type="password" placeholder="••••••••" required>
+
+      <button class="Entrar" type="submit">Entrar</button>
+    </form>
+
+    <p class="signup">Não tem uma conta? <a href="criar-conta.html">Crie uma aqui</a></p>
+  </main>
+
+  <script>
+    const API = 'http://localhost:3000';
+
+    async function request(path, options = {}) {
+      const res = await fetch(API + path, options);
+      const text = await res.text();
+      const data = text ? JSON.parse(text) : null;
+      if (!res.ok) throw { status: res.status, body: data };
+      return data;
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (!email || !password) {
+        alert('Por favor, preencha email e senha');
+        return;
+      }
+
+      try {
+        const usuario = await request('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        // Salvar dados do usuário no localStorage
+        localStorage.setItem('usuarioLogado', JSON.stringify(usuario));
+        localStorage.setItem('usuarioEmail', usuario.email);
+        localStorage.setItem('usuarioId', usuario.id);
+
+        // Redirecionar para data.html
+        window.location.href = 'data.html';
+      } catch (err) {
+        console.error('Erro ao fazer login:', err);
+        alert(err.body?.error || 'Erro ao fazer login. Tente novamente.');
+      }
+    }
+  </script>
+</body>
+</html>
